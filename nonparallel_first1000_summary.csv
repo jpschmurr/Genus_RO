@@ -1,0 +1,2 @@
+input_file,first_source_row,brackets_processed,objective,engine,iterations,restarts,initial_temp,final_temp,seed,lowest_genus_ge_2_count,lowest_genus_ge_2_percent,genus_distribution,elapsed_seconds,interpretation
+C:\Users\jschm\Genus_RO-1\nonparallel_brackets.csv,1,1000,minimum,numba_numpy_rng,20000,5,2.0,0.01,0,839,83.9,"{""1"": 161, ""2"": 60, ""3"": 93, ""4"": 49, ""5"": 97, ""6"": 70, ""7"": 99, ""8"": 87, ""9"": 85, ""10"": 70, ""11"": 54, ""12"": 39, ""13"": 17, ""14"": 13, ""15"": 6}",136.206225,Heuristic upper bounds; true minimum genus is not certified.

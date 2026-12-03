@@ -77,9 +77,7 @@ def make_billiard_graph_integers(bracket: List[int]) -> Dict[int, List[int]]:
     for rotation_vertex in range(n):
 
         for a in ref_list:
-
             flip_vertex = ((a + rotation_vertex) % n) + n
-
             adj[rotation_vertex].append(flip_vertex)
             adj[flip_vertex].append(rotation_vertex)
 

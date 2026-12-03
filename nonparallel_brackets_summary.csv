@@ -1,0 +1,2 @@
+min_entry,max_entry,start_entry,total_tested,odd_sum_rejected,even_sum_eligible,parallel_rejected,survivors,total_rejected,rejected_percent_of_all,parallel_rejected_percent_of_eligible,parallel_rejected_percent_of_all,elapsed_seconds
+1,32,1,1048576,524288,524288,62528,461760,586816,55.963134765625,11.92626953125,5.963134765625,2.282272
