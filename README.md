@@ -1,5 +1,130 @@
 # Genus_RO
 
+## Exact packing of K3,3 subgraphs
+
+[k33_packing.py](./k33_packing.py) provides two distinct exact solvers:
+
+```python
+from k33_packing import maximum_vertex_disjoint_k33, maximum_edge_disjoint_k33
+
+# graph can be an adjacency dictionary or a simple undirected NetworkX graph.
+vertex_result = maximum_vertex_disjoint_k33(graph)
+edge_result = maximum_edge_disjoint_k33(graph)
+print(vertex_result.count, edge_result.count)
+for copy in edge_result.copies:
+    print(copy.left, copy.right)  # Three vertices on each side; all nine cross-edges exist.
+```
+
+The vertex solver forbids shared vertices. The edge solver permits shared
+vertices but forbids shared edges. These are literal subgraphs, not subdivisions
+or minors, and need not be induced: extra edges on the six vertices are allowed.
+Only the nine cross-edges belong to a selected copy. Directed graphs,
+multigraphs, self-loops, and malformed adjacency dictionaries are rejected.
+
+Each solver enumerates copies using common-neighbor triples, then runs exact
+branch-and-bound over compatible partial packings. It uses a greedy lower
+bound, resource-count and conflict-clique-cover upper bounds, and independent
+conflict components. The returned count is optimal when the call finishes;
+there is no time limit or heuristic cutoff. Enumeration can itself be large
+on dense graphs, and the packing search can take exponential time. Results
+include witness copies, candidate counts, and the number of search nodes.
+
+For graphs of maximum degree at most five, both answers must agree: two
+edge-disjoint K3,3 copies sharing a vertex require six distinct incident edges.
+This includes the four-regular billiard graphs.
+
+Run both versions on a bracket:
+
+```sh
+python k33_packing.py --bracket 1 1 2 20
+```
+
+For an arbitrary graph, use `--edges-json graph.json` with a JSON object such
+as `{"nodes": [0, 1, 2], "edges": [[0, 1], [1, 2]]}`. The optional `nodes`
+list preserves isolated vertices. Node labels in this format must be JSON
+scalars; Python callers can use arbitrary hashable labels. `--mode vertex`
+or `--mode edge` selects one solver; the default is `both`. Output is JSON.
+
+```sh
+python -m unittest discover -s tests -p test_k33_packing.py -v
+```
+
+## Packing K3,3 subdivisions
+
+[k33_subdivision_packing.py](./k33_subdivision_packing.py) searches for six
+branch vertices joined by nine internally vertex-disjoint paths. It provides
+separate vertex-disjoint and edge-disjoint packing solvers:
+
+```python
+from k33_subdivision_packing import (
+    maximum_vertex_disjoint_k33_subdivisions,
+    maximum_edge_disjoint_k33_subdivisions,
+    validate_subdivision,
+)
+
+result = maximum_vertex_disjoint_k33_subdivisions(graph, time_limit=30)
+print(result.lower_bound, result.upper_bound, result.optimal)
+for copy in result.copies:
+    validate_subdivision(graph, copy)
+    print(copy.left, copy.right, copy.paths)
+```
+
+Input accepts the same simple undirected graphs and adjacency dictionaries as
+the literal-copy solvers. Literal copies count as subdivisions with nine
+one-edge paths. A witness stores paths in row-major order: each left branch
+vertex to each right branch vertex. Paths use original host vertex labels;
+extra host edges are ignored. The validator checks endpoints, simplicity,
+host edges, and disjoint interiors. All returned witnesses are validated.
+
+Vertex mode forbids all shared vertices, including path interiors. Edge mode
+forbids shared original edges but allows shared vertices between different
+copies. These optima can differ even in degree-four graphs: two subdivisions
+can share an internal vertex, each using two incident edges.
+
+The implementation skips planar biconnected components, compresses degree-two
+chains while retaining parallel alternatives and original resources, and seeds
+candidates from randomized Kuratowski certificates. A K5 certificate is never
+treated as evidence that K3,3 subdivisions are absent. Systematic routing
+backtracks over branch choices and paths, with shortest-path size bounds and
+necessary vertex-capacity flow checks. The abstract branch bipartition is not
+restricted to the host's bipartition. Paths with short estimated completion
+length are explored first; longer alternatives remain eligible.
+
+Candidate packing uses resource bit masks, dominance elimination, independent
+conflict components, greedy lower bounds, and branch-and-bound with variable
+candidate sizes. It periodically optimizes the growing candidate pool. Global
+upper bounds use vertex/edge counts, branch capacities, and block bounds.
+Without literal copies, subdivisions need at least seven vertices; in a
+bipartite host they need at least eight.
+
+Defaults are **30 seconds and 1,000 distinct subdivision edge sets per solver**.
+The time limit is cooperative: individual NetworkX calls, preprocessing units,
+and final witness validation can run beyond the deadline. Twenty percent of
+the time is reserved for packing the generated candidates. An incomplete
+search returns certified lower/upper bounds and `optimal=False`, rather than
+claiming a maximum or absence. `candidate_pool_optimal=True` only certifies
+packing of retained candidates; `optimal=True` certifies the global result.
+Full enumeration is unnecessary if a witness packing meets a global bound.
+
+For exhaustive search, pass `time_limit=None, max_candidates=None`, and leave
+`max_subdivision_vertices` and `max_enumeration_nodes` unset. Runtime and memory
+can be exponential. A candidate-size or enumeration-node cap limits candidate
+generation, so its result generally remains a lower bound. `seed_rounds=0`
+disables heuristic seeding; `flow_pruning=False` disables the optional fan tests.
+
+```sh
+python k33_subdivision_packing.py --bracket 1 1 2 10 --mode both --time-limit 30
+python k33_subdivision_packing.py --edges-json graph.json --mode vertex --time-limit 0 --max-candidates 0
+python -m unittest discover -s tests -p "test_k33*.py" -v
+```
+
+For the CLI, zero disables the time/candidate limit (unlike the Python API,
+where `time_limit=0` means an immediate timeout). Both modes get independent
+budgets. Other CLI controls are `--max-subdivision-vertices`,
+`--max-enumeration-nodes`, `--seed-rounds`, `--seed`, and `--no-flow-pruning`.
+JSON output includes bounds, certification flags, stop reason, search counts,
+and all nine paths of every selected subdivision.
+
 ## Four-entry brackets without parallel sides
 
 [generate_nonparallel_brackets.py](./generate_nonparallel_brackets.py) enumerates

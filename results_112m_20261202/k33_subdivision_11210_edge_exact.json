@@ -1,0 +1,258 @@
+{
+  "bracket": [
+    1,
+    1,
+    2,
+    10
+  ],
+  "mode": "edge-disjoint K3,3 subdivisions",
+  "vertices": 14,
+  "edges": [
+    [
+      0,
+      7
+    ],
+    [
+      0,
+      8
+    ],
+    [
+      0,
+      11
+    ],
+    [
+      0,
+      13
+    ],
+    [
+      1,
+      7
+    ],
+    [
+      1,
+      8
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      1,
+      12
+    ],
+    [
+      2,
+      8
+    ],
+    [
+      2,
+      9
+    ],
+    [
+      2,
+      10
+    ],
+    [
+      2,
+      13
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      10
+    ],
+    [
+      3,
+      11
+    ],
+    [
+      4,
+      8
+    ],
+    [
+      4,
+      10
+    ],
+    [
+      4,
+      11
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      5,
+      11
+    ],
+    [
+      5,
+      12
+    ],
+    [
+      5,
+      13
+    ],
+    [
+      6,
+      7
+    ],
+    [
+      6,
+      10
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      6,
+      13
+    ]
+  ],
+  "lower_bound": 1,
+  "upper_bound": 1,
+  "optimal": true,
+  "independent_planarity_check": {
+    "induced_subgraph_size": 8,
+    "subgraphs_checked": 3003,
+    "all_planar": true,
+    "minimum_subdivision_vertices": 9
+  },
+  "upper_bound_proof": "Maximum degree four prevents any branch vertex from occurring in another edge-disjoint subdivision. Two copies need twelve distinct branch vertices, leaving at most two internal vertices per copy. Every induced eight-vertex subgraph is planar, so every K3,3 subdivision needs at least nine vertices (three internal vertices). Thus two copies are impossible.",
+  "copies": [
+    {
+      "left": [
+        1,
+        5,
+        10
+      ],
+      "right": [
+        4,
+        9,
+        12
+      ],
+      "paths": [
+        [
+          1,
+          8,
+          4
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          12
+        ],
+        [
+          5,
+          11,
+          4
+        ],
+        [
+          5,
+          9
+        ],
+        [
+          5,
+          12
+        ],
+        [
+          10,
+          4
+        ],
+        [
+          10,
+          2,
+          9
+        ],
+        [
+          10,
+          6,
+          12
+        ]
+      ]
+    }
+  ],
+  "witness_search": {
+    "copies": [
+      {
+        "left": [
+          1,
+          5,
+          10
+        ],
+        "right": [
+          4,
+          9,
+          12
+        ],
+        "paths": [
+          [
+            1,
+            8,
+            4
+          ],
+          [
+            1,
+            9
+          ],
+          [
+            1,
+            12
+          ],
+          [
+            5,
+            11,
+            4
+          ],
+          [
+            5,
+            9
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            2,
+            9
+          ],
+          [
+            10,
+            6,
+            12
+          ]
+        ]
+      }
+    ],
+    "upper_bound": 2,
+    "enumeration_complete": false,
+    "candidate_pool_optimal": true,
+    "candidates_found": 1432,
+    "search_candidates": 1432,
+    "enumeration_nodes": 59715,
+    "packing_nodes": 45,
+    "stop_reason": "enumeration_time_limit",
+    "elapsed_seconds": 4.023474
+  },
+  "elapsed_seconds": 5.341575
+}

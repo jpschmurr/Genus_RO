@@ -1,0 +1,29 @@
+{
+  "input_file": "C:\\Users\\jschm\\Genus_RO-1\\results_112m_20261202\\results.csv",
+  "brackets_tested": 16,
+  "m_values": [
+    20,
+    26,
+    28,
+    34,
+    38,
+    40,
+    56,
+    68,
+    72,
+    74,
+    76,
+    80,
+    82,
+    86,
+    94,
+    98
+  ],
+  "matching_observed_genus": 0,
+  "zero_literal_copies": 16,
+  "packings_are_exact": true,
+  "observed_genera_are_upper_bounds": true,
+  "independent_check": "Enumerated every vertex triple and its common neighbors; verified saved genus rotations and returned packing witnesses.",
+  "elapsed_seconds": 0.825273,
+  "interpretation": "Literal K3,3 subgraphs only; subdivisions and minors are not counted."
+}
